@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABMongoDataModel", "ABMongoDataModel\ABMongoDataModel.csproj", "{B00BCC65-BBFF-42D4-8696-9211DE6A3CF6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABMongoDataModelSampleModel", "ABMongoDataModelSampleModel\ABMongoDataModelSampleModel.csproj", "{E80A765B-D2B1-42C2-99CE-9746B2DB293C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABMongoDataModelSampleModel.TestConsole", "ABMongoDataModelSampleModel.TestConsole\ABMongoDataModelSampleModel.TestConsole.csproj", "{D79ECAD9-3D41-4C44-8924-9C39CCF8AAB4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABMongoDataModelSampleModel.Test", "ABMongoDataModelSampleModel.Test\ABMongoDataModelSampleModel.Test.csproj", "{C7685FA9-6129-401C-AC90-F664C0225824}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B00BCC65-BBFF-42D4-8696-9211DE6A3CF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B00BCC65-BBFF-42D4-8696-9211DE6A3CF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B00BCC65-BBFF-42D4-8696-9211DE6A3CF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B00BCC65-BBFF-42D4-8696-9211DE6A3CF6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E80A765B-D2B1-42C2-99CE-9746B2DB293C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E80A765B-D2B1-42C2-99CE-9746B2DB293C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E80A765B-D2B1-42C2-99CE-9746B2DB293C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E80A765B-D2B1-42C2-99CE-9746B2DB293C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D79ECAD9-3D41-4C44-8924-9C39CCF8AAB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D79ECAD9-3D41-4C44-8924-9C39CCF8AAB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D79ECAD9-3D41-4C44-8924-9C39CCF8AAB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D79ECAD9-3D41-4C44-8924-9C39CCF8AAB4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7685FA9-6129-401C-AC90-F664C0225824}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7685FA9-6129-401C-AC90-F664C0225824}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7685FA9-6129-401C-AC90-F664C0225824}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7685FA9-6129-401C-AC90-F664C0225824}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
