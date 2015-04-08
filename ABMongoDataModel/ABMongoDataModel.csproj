@@ -52,9 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="GenericMongoDataModel.cs" />
-    <Compile Include="GenericMongoDataDRepository.cs" />
     <Compile Include="GenericMongoDataRepository.cs" />
-    <Compile Include="IGenericMongoDataDRepository.cs" />
     <Compile Include="IGenericMongoDataRepository.cs" />
     <Compile Include="GenericMongoEntity.cs" />
     <Compile Include="IGenericMongoEntity.cs" />
