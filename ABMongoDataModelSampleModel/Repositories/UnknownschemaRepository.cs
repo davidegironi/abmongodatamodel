@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace AB.MongoDataModelSample.Model.Repositories
 {
-    public class UnknownschemaRepository : GenericMongoDataRepository<unknownschema, ABMongoDataModelSampleModel>
+    public class UnknownschemaRepository : GenericMongoDataRepository<Unknownschema, ABMongoDataModelSampleModel>
     {
         public UnknownschemaRepository() : base() { }
     }

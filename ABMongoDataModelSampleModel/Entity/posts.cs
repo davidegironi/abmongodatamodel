@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AB.MongoDataModelSample.Model.Entity
 {
-    public class posts : GenericMongoEntity
+    public class Posts : GenericMongoEntity
     {
         public string blogs_id { get; set; }
 

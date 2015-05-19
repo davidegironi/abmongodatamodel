@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace AB.MongoDataModelSample.Model.Repositories
 {
-    public class PostsRepository : GenericMongoDataRepository<posts, ABMongoDataModelSampleModel>
+    public class PostsRepository : GenericMongoDataRepository<Posts, ABMongoDataModelSampleModel>
     {
         public PostsRepository() : base() { }
 
-        public override bool CanAdd(ref string[] errors, posts item)
+        public override bool CanAdd(ref string[] errors, Posts item)
         {
             errors = new string[] { };
 

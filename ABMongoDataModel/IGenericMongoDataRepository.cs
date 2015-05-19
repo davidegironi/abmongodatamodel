@@ -6,8 +6,10 @@
 #endregion
 
 using MongoDB.Bson;
+using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 
 namespace AB.MongoData.Model
 {
@@ -15,9 +17,14 @@ namespace AB.MongoData.Model
         where T : IGenericMongoEntity
         where M : class
     {
-        IList<T> List(Func<T, bool> predicate);
+        IList<T> List(IMongoQuery query);
+        IList<T> List(Expression<Func<T, bool>> predicate);
         IList<T> List();
+        IList<T> List(IMongoQuery query, ref string exceptionTrace);
+        IList<T> List(Expression<Func<T, bool>> predicate, ref string exceptionTrace);
+        IList<T> List(ref string exceptionTrace);
         T Find(string _id);
+        T Find(string _id, ref string exceptionTrace);
         void Add(T item);
         bool Add(ref string[] errors, ref string exceptionTrace, T item);
         void Update(T item);

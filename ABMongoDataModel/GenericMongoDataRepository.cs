@@ -12,6 +12,7 @@ using MongoDB.Driver.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 
 namespace AB.MongoData.Model
 {
@@ -23,6 +24,11 @@ namespace AB.MongoData.Model
         /// Get or set collection
         /// </summary>
         public MongoCollection<T> Collection { get; private set; }
+
+        /// <summary>
+        /// Get or set collection name
+        /// </summary>
+        public string CollectionName { get; private set; }
 
         /// <summary>
         /// Get or Set caller of this class
@@ -41,14 +47,65 @@ namespace AB.MongoData.Model
         { }
 
         /// <summary>
+        /// Instantiate the data repository, you must call the Initialize method
+        /// </summary>
+        /// <param name="collectionName"></param>
+        public GenericMongoDataRepository(string collectionName)
+        {
+            this.CollectionName = collectionName;
+        }
+
+        /// <summary>
         /// Initialize the repository
         /// </summary>
         /// <param name="database"></param>
         /// <param name="baseModel"></param>
         public void Initialize(MongoDatabase database, object baseModel)
         {
-            Collection = database.GetCollection<T>(typeof(T).Name.ToLower());
+            if (String.IsNullOrEmpty(CollectionName))
+                CollectionName = typeof(T).Name;
+            Collection = database.GetCollection<T>(CollectionName);
             BaseModel = baseModel as M;
+        }
+        
+        /// <summary>
+        /// Get Entites from the context, using a mongo query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public IList<T> List(IMongoQuery query)
+        {
+            return Collection.Find(query).ToList();
+        }
+
+        /// <summary>
+        /// Get Entites from the context, using a mongo query, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public IList<T> List(IMongoQuery query, ref string exceptionTrace)
+        {
+            List<T> list = new List<T>();
+
+            try
+            {
+                list = List(query).ToList();
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return list;
         }
 
         /// <summary>
@@ -56,13 +113,38 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public virtual IList<T> List(Func<T, bool> predicate)
+        public IList<T> List(Expression<Func<T, bool>> predicate)
+        {
+            return Collection.AsQueryable<T>().Where(predicate).ToList();
+        }
+
+        /// <summary>
+        /// Get Entites from the context, using a predicate, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public IList<T> List(Expression<Func<T, bool>> predicate, ref string exceptionTrace)
         {
             List<T> list = new List<T>();
-            if (predicate == null)
-                list = Collection.FindAllAs<T>().ToList();
-            else
-                list = Collection.AsQueryable<T>().Where(predicate).ToList();
+
+            try
+            {
+                list = List(predicate).ToList();
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
             return list;
         }
 
@@ -72,9 +154,38 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public IList<T> List()
         {
-            return List(null);
+            return Collection.FindAllAs<T>().ToList();
         }
+        
+        /// <summary>
+        /// never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public IList<T> List(ref string exceptionTrace)
+        {
+            List<T> list = new List<T>();
 
+            try
+            {
+                list = List().ToList();
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return list;
+        }
+        
         /// <summary>
         /// Search an item by id
         /// </summary>
@@ -84,6 +195,34 @@ namespace AB.MongoData.Model
         public T Find(string _id)
         {
             return Collection.FindOneByIdAs<T>(new ObjectId(_id));
+        }
+
+        /// <summary>
+        /// Search an item by id, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="_id"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public T Find(string _id, ref string exceptionTrace)
+        {
+            try
+            {
+                return Find(_id);
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return default(T);
         }
 
         /// <summary>
@@ -431,6 +570,5 @@ namespace AB.MongoData.Model
                 }
             }
         }
-
     }
 }

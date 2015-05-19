@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace AB.MongoDataModelSample.Model.Repositories
 {
-    public class BlogsRepository : GenericMongoDataRepository<blogs, ABMongoDataModelSampleModel>
+    public class BlogsRepository : GenericMongoDataRepository<Blogs, ABMongoDataModelSampleModel>
     {
-        public BlogsRepository() : base() { }
+        public BlogsRepository() : base(typeof(Blogs).Name.ToLower()) { }
     }
 }

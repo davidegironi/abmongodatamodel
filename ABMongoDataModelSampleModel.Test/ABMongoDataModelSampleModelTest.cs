@@ -5,8 +5,6 @@ using System.Configuration;
 using AB.MongoDataModelSample.Model.Entity;
 using System.Collections.Generic;
 using MongoDB.Driver.Builders;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
 
 namespace AB.MongoDataModelSample.Model.Test
 {
@@ -22,18 +20,18 @@ namespace AB.MongoDataModelSample.Model.Test
 
         public void ClearData()
         {
-            blogs _blog = null;
+            Blogs _blog = null;
 
-            foreach (blogs blog in samplemodel.Blogs.List().ToList())
+            foreach (Blogs blog in samplemodel.Blogs.List().ToList())
                 samplemodel.Blogs.Remove(blog);
-            foreach (posts post in samplemodel.Posts.List().ToList())
+            foreach (Posts post in samplemodel.Posts.List().ToList())
                 samplemodel.Posts.Remove(post);
 
             IndexKeysBuilder indexKeysBuilder = IndexKeys.Ascending("title");
             IndexOptionsBuilder indexOptionsBuilder = IndexOptions.SetUnique(true).SetDropDups(true);
             samplemodel.Blogs.Collection.CreateIndex(indexKeysBuilder, indexOptionsBuilder);
 
-            _blog = new blogs()
+            _blog = new Blogs()
             {
                 title = "Blog1",
                 description = "test description"
@@ -41,60 +39,15 @@ namespace AB.MongoDataModelSample.Model.Test
             samplemodel.Blogs.Add(_blog);
         }
 
-        public class fooa1
-        {
-            [BsonId]
-            public string _id { get; set; }
-            public string foo { get; set; }
-        }
-
-        public class fooa2
-        {
-            [BsonId]
-            public string _id { get; set; }
-            public string foo { get; set; }
-            public string field2 { get; set; }
-        }
-
         [Test]
         public void Test1()
         {
             ClearData();
 
-            var fooa1 = new fooa1()
-            {
-                _id = ObjectId.GenerateNewId().ToString(),
-                foo = "b"
-            };
-            samplemodel.Database.GetCollection("unknownschema").Insert(fooa1);
-
-            var fooa2 = new fooa2()
-            {
-                _id = ObjectId.GenerateNewId().ToString(),
-                foo = "b",
-                field2 = "field2"
-
-            };
-            samplemodel.Database.GetCollection("unknownschema").Insert(fooa2);
-
-            var ax = samplemodel.Database.GetCollection("unknownschema").FindAll();
-            var aaa = ax.ToList();
-
-            /*string json = "{ 'foo' : 'bar', 'aaa' : [ 'uno', 'due' ] }";
-            BsonDocument document = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonDocument>(json);
-            samplemodel.Database.GetCollection("unknownschema").Insert(document);
-
-            string json2 = "{ 'foo' : 'bar', 'asd' : [ 'uno', 'due' ], 'aaaa' : 'asd' }";
-            BsonDocument document2 = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonDocument>(json2);
-            samplemodel.Database.GetCollection("unknownschema").Insert(document2);
-
-            var query = Query.EQ("foo", "bar");
-            IEnumerable<fooa> results = samplemodel.Database.GetCollection("unknownschema").FindAs<fooa>(query).ToList();*/
-
-            posts _post = null;
+            Posts _post = null;
 
             //add post
-            _post = new posts();
+            _post = new Posts();
             Assert.IsFalse(samplemodel.Posts.CanAdd(_post));
 
             _post.blogs_id = samplemodel.Blogs.List(a => a.title == "Blog1").FirstOrDefault()._idToString;
@@ -150,10 +103,10 @@ namespace AB.MongoDataModelSample.Model.Test
             string[] errors = null;
             string exceptionTrace = null;
 
-            blogs _blog = null;
+            Blogs _blog = null;
 
             //add post
-            _blog = new blogs()
+            _blog = new Blogs()
             {
                 title = "Blog1",
                 description = "test description"
