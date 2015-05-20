@@ -6,6 +6,7 @@
 #endregion
 
 using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 using MongoDB.Driver.Builders;
 using MongoDB.Driver.Linq;
@@ -24,6 +25,11 @@ namespace AB.MongoData.Model
         /// Get or set collection
         /// </summary>
         public MongoCollection<T> Collection { get; private set; }
+
+        /// <summary>
+        /// Get or set collection generalized
+        /// </summary>
+        public MongoCollection<BsonDocument> CollectionBson { get; private set; }
 
         /// <summary>
         /// Get or set collection name
@@ -65,6 +71,7 @@ namespace AB.MongoData.Model
             if (String.IsNullOrEmpty(CollectionName))
                 CollectionName = typeof(T).Name;
             Collection = database.GetCollection<T>(CollectionName);
+            CollectionBson = database.GetCollection<BsonDocument>(CollectionName);
             BaseModel = baseModel as M;
         }
         
@@ -75,7 +82,26 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public IList<T> List(IMongoQuery query)
         {
-            return Collection.Find(query).ToList();
+            try
+            {
+                return Collection.Find(query).ToList();
+            }
+            catch
+            {
+                //load all documents as BsonDocument, then deserialize it if possible
+                List<T> ret = new List<T>();
+                List<BsonDocument> docs = CollectionBson.Find(query).ToList();
+                foreach (BsonDocument doc in docs)
+                {
+                    try
+                    {
+                        ret.Add(BsonSerializer.Deserialize<T>(doc));
+                    }
+                    catch (FormatException) { }
+                }
+                return ret;
+            }
+            
         }
 
         /// <summary>
@@ -115,7 +141,18 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public IList<T> List(Expression<Func<T, bool>> predicate)
         {
-            return Collection.AsQueryable<T>().Where(predicate).ToList();
+            try
+            {
+                return Collection.AsQueryable<T>().Where(predicate).ToList();
+            }
+            catch
+            {
+                //load all documents as BsonDocument
+                List<T> ret = List().ToList();
+                //apply the predicate
+                ret = ret.AsQueryable<T>().Where(predicate).ToList();
+                return ret;
+            }            
         }
 
         /// <summary>
@@ -154,7 +191,25 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public IList<T> List()
         {
-            return Collection.FindAllAs<T>().ToList();
+            try
+            {
+                return Collection.FindAllAs<T>().ToList();
+            }
+            catch
+            {
+                //load all documents as BsonDocument, then deserialize it if possible
+                List<T> ret = new List<T>();
+                List<BsonDocument> docs = CollectionBson.FindAll().ToList();
+                foreach (BsonDocument doc in docs)
+                {
+                    try
+                    {
+                        ret.Add(BsonSerializer.Deserialize<T>(doc));
+                    }
+                    catch (FormatException) { }
+                }
+                return ret;
+            }
         }
         
         /// <summary>
@@ -194,7 +249,21 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public T Find(string _id)
         {
-            return Collection.FindOneByIdAs<T>(new ObjectId(_id));
+            try
+            {
+                return Collection.FindOneByIdAs<T>(new ObjectId(_id));
+            }
+            catch
+            {
+                BsonDocument doc = CollectionBson.FindOneById(new ObjectId(_id));
+                try
+                {
+                    return BsonSerializer.Deserialize<T>(doc);
+                }
+                catch (FormatException) { }
+
+                return default(T);
+            }
         }
 
         /// <summary>

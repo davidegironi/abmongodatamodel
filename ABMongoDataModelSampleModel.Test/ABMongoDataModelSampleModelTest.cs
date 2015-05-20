@@ -5,6 +5,8 @@ using System.Configuration;
 using AB.MongoDataModelSample.Model.Entity;
 using System.Collections.Generic;
 using MongoDB.Driver.Builders;
+using MongoDB.Bson;
+using MongoDB.Driver;
 
 namespace AB.MongoDataModelSample.Model.Test
 {
@@ -22,10 +24,8 @@ namespace AB.MongoDataModelSample.Model.Test
         {
             Blogs _blog = null;
 
-            foreach (Blogs blog in samplemodel.Blogs.List().ToList())
-                samplemodel.Blogs.Remove(blog);
-            foreach (Posts post in samplemodel.Posts.List().ToList())
-                samplemodel.Posts.Remove(post);
+            samplemodel.Blogs.Collection.Drop();
+            samplemodel.Posts.Collection.Drop();
 
             IndexKeysBuilder indexKeysBuilder = IndexKeys.Ascending("title");
             IndexOptionsBuilder indexOptionsBuilder = IndexOptions.SetUnique(true).SetDropDups(true);
@@ -132,6 +132,32 @@ namespace AB.MongoDataModelSample.Model.Test
             Assert.IsTrue(samplemodel.Blogs.Update(ref errors, ref exceptionTrace, _blog));
             Assert.That(errors.Length, Is.EqualTo(0));
             Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+        }
+
+        [Category("RunSolo")]
+        [Test]
+        public void TestListLoadOnlyValidElements()
+        {
+            ClearData();
+
+            Assert.That(samplemodel.Blogs.List().Count, Is.EqualTo(1));
+
+            BsonDocument wrongblog = new BsonDocument();
+            wrongblog.Add("title", "Blog2w");
+            wrongblog.Add("description", "description");
+            wrongblog.Add("additionalfield", "xxx");
+            samplemodel.Blogs.Collection.Save(wrongblog);
+
+            Assert.That(samplemodel.Blogs.List().Count, Is.EqualTo(1)); //documents that can not be converted are not listed
+
+            Assert.That(samplemodel.Blogs.List(r => r.title == "Blog1").Count, Is.EqualTo(1));
+            Assert.That(samplemodel.Blogs.List(r => r.title == "Blog2w").Count, Is.EqualTo(0));
+
+            Assert.That(samplemodel.Blogs.Find(samplemodel.Blogs.List(r => r.title == "Blog1").FirstOrDefault()._idToString), Is.Not.EqualTo(null));
+            Assert.That(samplemodel.Blogs.Find(wrongblog.GetElement("_id").Value.ToString()), Is.EqualTo(null));
+
+            Assert.That(samplemodel.Blogs.List(Query<Blogs>.EQ(o => o._id, samplemodel.Blogs.List(r => r.title == "Blog1").FirstOrDefault()._id)).Count, Is.EqualTo(1));
+            Assert.That(samplemodel.Blogs.List(Query<Blogs>.EQ(o => o._id, wrongblog.GetElement("_id").Value)).Count, Is.EqualTo(0));
         }
     }
 }

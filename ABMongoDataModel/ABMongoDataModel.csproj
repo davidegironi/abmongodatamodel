@@ -58,7 +58,6 @@
     <Compile Include="GenericMongoDataModel.cs" />
     <Compile Include="GenericMongoDataRepository.cs" />
     <Compile Include="IGenericMongoDataRepository.cs" />
-    <Compile Include="GenericMongoEntity.cs" />
     <Compile Include="IGenericMongoEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
