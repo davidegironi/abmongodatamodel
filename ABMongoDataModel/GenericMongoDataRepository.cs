@@ -74,9 +74,9 @@ namespace AB.MongoData.Model
             CollectionBson = database.GetCollection<BsonDocument>(CollectionName);
             BaseModel = baseModel as M;
         }
-        
+
         /// <summary>
-        /// Get Entites from the context, using a mongo query
+        /// Get items using a mongo query
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
@@ -101,22 +101,22 @@ namespace AB.MongoData.Model
                 }
                 return ret;
             }
-            
+
         }
 
         /// <summary>
-        /// Get Entites from the context, using a mongo query, never throw exceptions, if any raised build the exception string
+        /// Get items using a mongo query, if any exception raised build the exception string
         /// </summary>
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
         public IList<T> List(IMongoQuery query, ref string exceptionTrace)
         {
-            List<T> list = new List<T>();
+            List<T> ret = new List<T>();
 
             try
             {
-                list = List(query).ToList();
+                ret = List(query).ToList();
             }
             catch (Exception ex)
             {
@@ -131,11 +131,11 @@ namespace AB.MongoData.Model
                 }
             }
 
-            return list;
+            return ret;
         }
 
         /// <summary>
-        /// Get Entites from the context, using a predicate
+        /// Get items using a predicate
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
@@ -152,22 +152,22 @@ namespace AB.MongoData.Model
                 //apply the predicate
                 ret = ret.AsQueryable<T>().Where(predicate).ToList();
                 return ret;
-            }            
+            }
         }
 
         /// <summary>
-        /// Get Entites from the context, using a predicate, never throw exceptions, if any raised build the exception string
+        /// Get items using a predicate, if any exception raised build the exception string
         /// </summary>
         /// <param name="predicate"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
         public IList<T> List(Expression<Func<T, bool>> predicate, ref string exceptionTrace)
         {
-            List<T> list = new List<T>();
+            List<T> ret = new List<T>();
 
             try
             {
-                list = List(predicate).ToList();
+                ret = List(predicate).ToList();
             }
             catch (Exception ex)
             {
@@ -182,11 +182,11 @@ namespace AB.MongoData.Model
                 }
             }
 
-            return list;
+            return ret;
         }
 
         /// <summary>
-        /// Get All Entites from the context
+        /// Get all items
         /// </summary>
         /// <returns></returns>
         public IList<T> List()
@@ -211,19 +211,19 @@ namespace AB.MongoData.Model
                 return ret;
             }
         }
-        
+
         /// <summary>
-        /// never throw exceptions, if any raised build the exception string
+        /// Get all items, if any exception raised build the exception string
         /// </summary>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
         public IList<T> List(ref string exceptionTrace)
         {
-            List<T> list = new List<T>();
+            List<T> ret = new List<T>();
 
             try
             {
-                list = List().ToList();
+                ret = List().ToList();
             }
             catch (Exception ex)
             {
@@ -238,11 +238,11 @@ namespace AB.MongoData.Model
                 }
             }
 
-            return list;
+            return ret;
         }
-        
+
         /// <summary>
-        /// Search an item by id
+        /// Search an item by
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="_id"></param>
@@ -267,7 +267,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Search an item by id, never throw exceptions, if any raised build the exception string
+        /// Search an item by, if any exception raised build the exception string
         /// </summary>
         /// <param name="_id"></param>
         /// <param name="exceptionTrace"></param>
@@ -295,7 +295,305 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Add entity to context
+        /// Count items using a mongo query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public long Count(IMongoQuery query)
+        {
+            return Collection.Count(query);
+        }
+
+        /// <summary>
+        /// Count items using a mongo query, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public long Count(IMongoQuery query, ref string exceptionTrace)
+        {
+            long ret = 0;
+
+            try
+            {
+                ret = Count(query);
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Count items using a predicate
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public long Count(Expression<Func<T, bool>> predicate)
+        {
+            return Collection.AsQueryable<T>().Where(predicate).Count();
+        }
+
+        /// <summary>
+        /// Count items using a predicate, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public long Count(Expression<Func<T, bool>> predicate, ref string exceptionTrace)
+        {
+            long ret = 0;
+
+            try
+            {
+                ret = Count(predicate);
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Count all items
+        /// </summary>
+        /// <returns></returns>
+        public long Count()
+        {
+            return Collection.Count();
+        }
+
+        /// <summary>
+        /// Count all items, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public long Count(ref string exceptionTrace)
+        {
+            long ret = 0;
+
+            try
+            {
+                ret = Count();
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item using a mongo query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public T FindOne(IMongoQuery query)
+        {
+            return Collection.FindOneAs<T>(query);
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item using a mongo query, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public T FindOne(IMongoQuery query, ref string exceptionTrace)
+        {
+            T ret = default(T);
+
+            try
+            {
+                ret = FindOne(query);
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item using a predicate
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public T FindOne(Expression<Func<T, bool>> predicate)
+        {
+            //fixme: i produce a COLLSCAN query, insted of a LIMIT QUERY
+            return Collection.AsQueryable<T>().FirstOrDefault(predicate);
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item using a predicate, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public T FindOne(Expression<Func<T, bool>> predicate, ref string exceptionTrace)
+        {
+            T ret = default(T);
+
+            try
+            {
+                ret = FindOne(predicate);
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item
+        /// </summary>
+        /// <returns></returns>
+        public T FindOne()
+        {
+            return Collection.FindOneAs<T>();
+        }
+
+        /// <summary>
+        /// Get FirstOrDefault item, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public T FindOne(ref string exceptionTrace)
+        {
+            T ret = default(T);
+
+            try
+            {
+                ret = FindOne();
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during context commit
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// Check if any item exists using a mongo query
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        public bool Any(IMongoQuery query)
+        {
+            return (Count(query) > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Check if any item exists using a mongo query, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public bool Any(IMongoQuery query, ref string exceptionTrace)
+        {
+            return (Count(query, ref exceptionTrace) > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Check if any item exists using a predicate
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public bool Any(Expression<Func<T, bool>> predicate)
+        {
+            return (Count(predicate) > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Check if any item exists using a predicate, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public bool Any(Expression<Func<T, bool>> predicate, ref string exceptionTrace)
+        {
+            return (Count(predicate, ref exceptionTrace) > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Check if any item exists 
+        /// </summary>
+        /// <returns></returns>
+        public bool Any()
+        {
+            return (Count() > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Check if any item exists, if any exception raised build the exception string
+        /// </summary>
+        /// <param name="exceptionTrace"></param>
+        /// <returns></returns>
+        public bool Any(ref string exceptionTrace)
+        {
+            return (Count(ref exceptionTrace) > 0 ? true : false);
+        }
+
+        /// <summary>
+        /// Add an item
         /// </summary>
         /// <param name="item"></param>
         public virtual void Add(T item)
@@ -306,7 +604,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Add entity to context, do check actions, never throw exceptions, if any raised build the exception string
+        /// Add an item, do check actions, if any exception raised build the exception string
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="exceptionTrace"></param>
@@ -359,7 +657,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Update context entity
+        /// Update an item
         /// </summary>
         /// <param name="item"></param>
         public virtual void Update(T item)
@@ -371,7 +669,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Update context entity, do check actions, never throw exceptions, if any raised build the exception string
+        /// Update an item, do check actions, if any exception raised build the exception string
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="exceptionTrace"></param>
@@ -424,7 +722,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Remove entity from context
+        /// Remove an item
         /// </summary>
         /// <param name="item"></param>
         public virtual void Remove(T item)
@@ -434,7 +732,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Remove entity from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// Remove an item, do check actions, if any exception raised build the exception string
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="exceptionTrace"></param>
@@ -487,7 +785,8 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Added, return error messages
+        /// Check if an item can be added, return error messages
+        /// Override this method for custom check
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -501,7 +800,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Added
+        /// Check if an item can be added
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
@@ -512,7 +811,8 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Updated, return error messages
+        /// Check if an item can be updated, return error messages
+        /// Override this method for custom check
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -526,7 +826,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Updated
+        /// Check if an item can be updated
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
@@ -537,7 +837,8 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Removed, return error messages
+        /// Check if an item can be removed, return error messages
+        /// Override this method for custom check
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="excludedForeingKeys"></param>
@@ -553,7 +854,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Removed, return error messages
+        /// Check if an item can be removed, return error messages
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="errors"></param>
@@ -565,7 +866,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Removed
+        /// Check if an item can be removed
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="item"></param>
@@ -577,7 +878,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Removed, check ForeingKeys constraints, return error messages
+        /// Check if an item can be removed, check foreing keys constraints, return error messages
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -588,7 +889,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if entity can be Removed
+        /// Check if an item can be removed
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
@@ -599,7 +900,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Build the Exception string
+        /// Build the exception string
         /// </summary>
         /// <param name="s"></param>
         /// <param name="depth"></param>

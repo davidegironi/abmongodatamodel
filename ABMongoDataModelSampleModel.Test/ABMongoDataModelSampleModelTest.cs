@@ -1,12 +1,10 @@
-﻿using System;
-using System.Linq;
-using NUnit.Framework;
-using System.Configuration;
-using AB.MongoDataModelSample.Model.Entity;
-using System.Collections.Generic;
-using MongoDB.Driver.Builders;
+﻿using AB.MongoDataModelSample.Model.Entity;
 using MongoDB.Bson;
-using MongoDB.Driver;
+using MongoDB.Driver.Builders;
+using NUnit.Framework;
+using System;
+using System.Configuration;
+using System.Linq;
 
 namespace AB.MongoDataModelSample.Model.Test
 {
@@ -76,7 +74,7 @@ namespace AB.MongoDataModelSample.Model.Test
 
             Assert.That(samplemodel.Posts.List(a => a.title == "Post1").FirstOrDefault().text, Is.EqualTo("test text 2"));
 
-            //edit post2
+            //edit post1
             _post = samplemodel.Posts.List(a => a.title == "Post1").FirstOrDefault();
             _post.blogs_id = samplemodel.Blogs.List(a => a.title == "Blog1").FirstOrDefault()._idToString;
             _post.title = "Post1";
@@ -90,7 +88,34 @@ namespace AB.MongoDataModelSample.Model.Test
 
             Assert.That(samplemodel.Posts.List(a => a.title == "Post1").FirstOrDefault().text, Is.EqualTo("test text 3"));
 
+            //count test
+            //profile to look at the query
+            //db.system.profile.find({ op: 'command', ns : 'tst_abmongodatamodeltest.$cmd', 'command.count': { $exists: true } }).sort({$ts:-1})
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(1));
+            Assert.That(samplemodel.Posts.Count(a => a.title == "Post1"), Is.EqualTo(1));
+
+            //list test
+            //profile to look at the query
+            //db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts', 'execStats.type': { $exists: true, $eq : 'COLLSCAN'} }).sort({$ts:-1})
+            Assert.That(samplemodel.Posts.List(), Is.Not.EqualTo(null));
+            Assert.That(samplemodel.Posts.List(a => a.title == "Post1"), Is.Not.EqualTo(null));
+
+            //findone test
+            //profile to look at the query
+            //db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts', 'execStats.type': { $exists: true, $eq : 'LIMIT'} }).sort({$ts:-1})
+            Assert.That(samplemodel.Posts.FindOne(), Is.Not.EqualTo(null));
+            Assert.That(samplemodel.Posts.FindOne(a => a.title == "Post1"), Is.Not.EqualTo(null));
+
+            //any test
+            //profile to look at the query
+            //db.system.profile.find({ op: 'command', ns : 'tst_abmongodatamodeltest.$cmd', 'command.count': { $exists: true } }).sort({$ts:-1})
+            Assert.That(samplemodel.Posts.Any(), Is.EqualTo(true));
+            Assert.That(samplemodel.Posts.Any(a => a.title == "Post1"), Is.EqualTo(true));
+            Assert.That(samplemodel.Posts.Any(a => a.title == "xxx"), Is.EqualTo(false));
+
             samplemodel.Posts.Remove(_post);
+
+            Assert.That(samplemodel.Posts.Any(), Is.EqualTo(false));
 
             Assert.That(samplemodel.Posts.List(a => a._idToString == _post._idToString).Count, Is.EqualTo(0));
         }
@@ -134,7 +159,6 @@ namespace AB.MongoDataModelSample.Model.Test
             Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
         }
 
-        [Category("RunSolo")]
         [Test]
         public void TestListLoadOnlyValidElements()
         {
