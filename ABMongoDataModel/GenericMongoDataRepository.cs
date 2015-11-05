@@ -242,7 +242,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Search an item by
+        /// Find an item by
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="_id"></param>
@@ -267,7 +267,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Search an item by, if any exception raised build the exception string
+        /// Find an item by, if any exception raised build the exception string
         /// </summary>
         /// <param name="_id"></param>
         /// <param name="exceptionTrace"></param>
@@ -413,7 +413,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Get FirstOrDefault item using a mongo query
+        /// Get the FirstOrDefault item using a mongo query
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
@@ -423,7 +423,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Get FirstOrDefault item using a mongo query, if any exception raised build the exception string
+        /// Get the FirstOrDefault item using a mongo query, if any exception raised build the exception string
         /// </summary>
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
@@ -453,7 +453,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Get FirstOrDefault item using a predicate
+        /// Get the FirstOrDefault item using a predicate
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
@@ -464,7 +464,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Get FirstOrDefault item using a predicate, if any exception raised build the exception string
+        /// Get the FirstOrDefault item using a predicate, if any exception raised build the exception string
         /// </summary>
         /// <param name="predicate"></param>
         /// <param name="exceptionTrace"></param>
@@ -494,7 +494,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Get FirstOrDefault item
+        /// Get the FirstOrDefault item
         /// </summary>
         /// <returns></returns>
         public T FindOne()
@@ -786,7 +786,6 @@ namespace AB.MongoData.Model
 
         /// <summary>
         /// Check if an item can be added, return error messages
-        /// Override this method for custom check
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -812,7 +811,6 @@ namespace AB.MongoData.Model
 
         /// <summary>
         /// Check if an item can be updated, return error messages
-        /// Override this method for custom check
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -838,7 +836,6 @@ namespace AB.MongoData.Model
 
         /// <summary>
         /// Check if an item can be removed, return error messages
-        /// Override this method for custom check
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="excludedForeingKeys"></param>
@@ -854,7 +851,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if an item can be removed, return error messages
+        /// Check if an item can be removed, do not exclude any foreing key return error messages
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="errors"></param>
@@ -866,7 +863,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if an item can be removed
+        /// Check if an item can be removed, do not exclude any foreing key
         /// </summary>
         /// <param name="checkForeingKeys"></param>
         /// <param name="item"></param>
@@ -878,7 +875,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if an item can be removed, check foreing keys constraints, return error messages
+        /// Check if an item can be removed, check foreing keys constraints, do not exclude any foreing key, return error messages
         /// </summary>
         /// <param name="errors"></param>
         /// <param name="item"></param>
@@ -889,7 +886,7 @@ namespace AB.MongoData.Model
         }
 
         /// <summary>
-        /// Check if an item can be removed
+        /// Check if an item can be removed, check foreing keys constraints, do not exclude any foreing key
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
