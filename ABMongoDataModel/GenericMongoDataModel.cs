@@ -17,7 +17,7 @@ namespace AB.MongoData.Model
         /// Get or Set database
         /// </summary>
         public MongoDatabase Database { get; private set; }
-        
+
         /// <summary>
         /// Reference to the model
         /// </summary>
@@ -27,7 +27,7 @@ namespace AB.MongoData.Model
         /// Initialize the Model
         /// </summary>
         /// <param name="mongoConnectionString"></param>
-        #pragma warning disable
+#pragma warning disable
         public void Initialize(string mongoConnectionString)
         {
             // initialize Properties

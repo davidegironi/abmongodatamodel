@@ -38,42 +38,95 @@ namespace AB.MongoDataModelSample.Model.Test
         }
 
         [Test]
-        public void TestProfile()
+        public void TestBasic()
         {
             ClearData();
 
-            Posts _post = new Posts();
-            _post.blogs_id = samplemodel.Blogs.List(a => a.title == "Blog1").FirstOrDefault()._idToString;
-            _post.title = "Post1";
-            _post.text = "test text 1";
-            _post.username = "username";
-            _post.email = "username@email.com";
+            //add a debug point here and profile using SQL Server profiler to look what's happens under the hood (i.e. looks at the SQL queries)
 
-            //add a debug point here
-            //disable profile: db.setProfilingLevel(0)
-            //clean old profiled: db.system.profile.drop()
-            //enable profile: db.setProfilingLevel(2)
-            //profile search query: db.system.profile.find({ op: 'insert', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
-            samplemodel.Posts.Add(_post);
-            //profile search query: db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts', 'execStats.type': { $exists: true, $eq : 'COLLSCAN'} }).sort({$ts:-1})
-            Assert.That(samplemodel.Posts.List().Count, Is.EqualTo(1));
-            Assert.That(samplemodel.Posts.List(a => a.title == "Post1" || a.title == "asd").Count, Is.EqualTo(1));
-            //profile search query: db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
-            Assert.That(samplemodel.Posts.Find(_post._idToString), Is.Not.EqualTo(null));
-            //profile search query: db.system.profile.find({ op: 'command', ns : 'tst_abmongodatamodeltest.$cmd', 'command.count': { $exists: true } }).sort({$ts:-1})
+            //insert profile
+            //db.system.profile.find({ op: 'insert', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
+            //update profile
+            //db.system.profile.find({ op: 'update', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
+            //remove profile
+            //db.system.profile.find({ op: 'remove', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
+            //list profile
+            //db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
+            //count profile
+            //db.system.profile.find({ op: 'command', ns : 'tst_abmongodatamodeltest.$cmd', 'command.count': { $exists: true } }).sort({$ts:-1})
+            Posts _post1 = new Posts();
+            _post1.blogs_id = samplemodel.Blogs.FindOne(a => a.title == "Blog1")._idToString;
+            _post1.title = "Post1";
+            _post1.text = "test text 1";
+            _post1.username = "username 010";
+            _post1.email = "username@email.com";
+            samplemodel.Posts.Add(_post1);
             Assert.That(samplemodel.Posts.Count(), Is.EqualTo(1));
-            Assert.That(samplemodel.Posts.Count(a => a.title == "Post1"), Is.EqualTo(1));
-            //profile search query: db.system.profile.find({ op: 'query', ns : 'tst_abmongodatamodeltest.Posts', 'execStats.type': { $exists: true, $eq : 'LIMIT'} }).sort({$ts:-1})
-            Assert.That(samplemodel.Posts.FindOne(), Is.Not.EqualTo(null));
-            Assert.That(samplemodel.Posts.FindOne(a => a.title == "Post1"), Is.Not.EqualTo(null));
-            //profile search query: db.system.profile.find({ op: 'command', ns : 'tst_abmongodatamodeltest.$cmd', 'command.count': { $exists: true } }).sort({$ts:-1})
-            Assert.That(samplemodel.Posts.Any(), Is.Not.EqualTo(null));
-            Assert.That(samplemodel.Posts.Any(a => a.title == "Post1"), Is.Not.EqualTo(null));
-            _post.title = "Post2";
-            //profile search query: db.system.profile.find({ op: 'update', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
-            samplemodel.Posts.Update(_post);
-            //profile search query: db.system.profile.find({ op: 'remove', ns : 'tst_abmongodatamodeltest.Posts' }).sort({$ts:-1})
-            samplemodel.Posts.Remove(_post);
+
+            Posts _post2 = new Posts();
+            _post2.blogs_id = samplemodel.Blogs.FindOne(a => a.title == "Blog1")._idToString;
+            _post2.title = "Post2";
+            _post2.text = "test text 2";
+            _post2.username = "username 001";
+            _post2.email = "username@email.com";
+            samplemodel.Posts.Add(_post2);
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(2));
+
+            Posts _post3 = new Posts();
+            _post3.blogs_id = samplemodel.Blogs.FindOne(a => a.title == "Blog1")._idToString;
+            _post3.title = "Post3";
+            _post3.text = "test text 3";
+            _post3.username = "username 002";
+            _post3.email = "username@email.com";
+            samplemodel.Posts.Add(_post3);
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(3));
+
+            samplemodel.Posts.Remove(_post3);
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(2));
+
+            _post3 = new Posts();
+            _post3.blogs_id = samplemodel.Blogs.FindOne(a => a.title == "Blog1")._idToString;
+            _post3.title = "Post3";
+            _post3.text = "test text 3";
+            _post3.username = "username 002";
+            _post3.email = "username@email.com";
+            samplemodel.Posts.Add(_post3);
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(3));
+
+            _post1.title = "Post2";
+            samplemodel.Posts.Update(_post1);
+            Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.title).ThenByDescending(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 010"));
+            Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.title).ThenBy(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 001"));
+            Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderByDescending(r => r.title).ThenBy(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 002"));
+
+            Assert.That(samplemodel.Posts.List(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderBy(r => r.title).ThenByDescending(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 010"));
+            Assert.That(samplemodel.Posts.List(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderBy(r => r.title).ThenBy(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 001"));
+            Assert.That(samplemodel.Posts.List(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderByDescending(r => r.title).ThenBy(r => r.username)).FirstOrDefault().username, Is.EqualTo("username 002"));
+
+            Assert.That(samplemodel.Posts.FindOne(samplemodel.Posts.OrderBy(r => r.title).ThenByDescending(r => r.username)).username, Is.EqualTo("username 010"));
+            Assert.That(samplemodel.Posts.FindOne(samplemodel.Posts.OrderBy(r => r.title).ThenBy(r => r.username)).username, Is.EqualTo("username 001"));
+            Assert.That(samplemodel.Posts.FindOne(samplemodel.Posts.OrderByDescending(r => r.title).ThenBy(r => r.username)).username, Is.EqualTo("username 002"));
+
+            Assert.That(samplemodel.Posts.FindOne(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderBy(r => r.title).ThenByDescending(r => r.username)).username, Is.EqualTo("username 010"));
+            Assert.That(samplemodel.Posts.FindOne(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderBy(r => r.title).ThenBy(r => r.username)).username, Is.EqualTo("username 001"));
+            Assert.That(samplemodel.Posts.FindOne(r => r.title.StartsWith("Po"), samplemodel.Posts.OrderByDescending(r => r.title).ThenBy(r => r.username)).username, Is.EqualTo("username 002"));
+
+            _post1.title = "Post1";
+            samplemodel.Posts.Update(_post1);
+
+            Assert.That(samplemodel.Posts.Count(), Is.EqualTo(3));
+            Assert.That(samplemodel.Posts.Count(r => r.title == "Post1"), Is.EqualTo(1));
+
+            Assert.That(samplemodel.Posts.FindOne(r => r._idToString == _post2._idToString).title, Is.EqualTo("Post2"));
+            _post2.title = "Post4";
+            samplemodel.Posts.Update(_post2);
+            Assert.That(samplemodel.Posts.FindOne(r => r._idToString == _post2._idToString).title, Is.EqualTo("Post4"));
+            _post2.title = "Post2";
+            samplemodel.Posts.Update(_post2);
+            Assert.That(samplemodel.Posts.FindOne(r => r._idToString == _post2._idToString).title, Is.EqualTo("Post2"));
+
+            Assert.That(samplemodel.Posts.Any(r => r._idToString == _post2._idToString), Is.EqualTo(true));
+            Assert.That(samplemodel.Posts.Any(r => r._idToString == "-1"), Is.EqualTo(false));
         }
 
         [Test]
@@ -184,10 +237,12 @@ namespace AB.MongoDataModelSample.Model.Test
             wrongblog.Add("additionalfield", "xxx");
             samplemodel.Blogs.Collection.Save(wrongblog);
 
-            Assert.That(samplemodel.Blogs.List().Count, Is.EqualTo(1)); //documents that can not be converted are not listed
+            Assert.That(samplemodel.Blogs.Count(), Is.EqualTo(2)); //count documents even if they can not be converted
 
-            Assert.That(samplemodel.Blogs.List(r => r.title == "Blog1").Count, Is.EqualTo(1));
-            Assert.That(samplemodel.Blogs.List(r => r.title == "Blog2w").Count, Is.EqualTo(0));
+            Assert.That(samplemodel.Blogs.List().Count(), Is.EqualTo(1)); //count only documents that can be converted
+
+            Assert.That(samplemodel.Blogs.Count(r => r.title == "Blog1"), Is.EqualTo(1));
+            Assert.That(samplemodel.Blogs.Count(r => r.title == "Blog2w"), Is.EqualTo(1)); //count documents even if they can not be converted
 
             Assert.That(samplemodel.Blogs.Find(samplemodel.Blogs.FindOne(r => r.title == "Blog1")._idToString), Is.Not.EqualTo(null));
             Assert.That(samplemodel.Blogs.Find(wrongblog.GetElement("_id").Value.ToString()), Is.EqualTo(null));

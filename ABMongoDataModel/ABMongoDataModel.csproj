@@ -56,8 +56,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="GenericMongoDataModel.cs" />
+    <Compile Include="GenericMongoDataRepository.Order.cs" />
+    <Compile Include="GenericMongoDataRepository.Count.cs" />
+    <Compile Include="GenericMongoDataRepository.Any.cs" />
+    <Compile Include="GenericMongoDataRepository.FindOne.cs" />
+    <Compile Include="GenericMongoDataRepository.Find.cs" />
+    <Compile Include="GenericMongoDataRepository.List.cs" />
+    <Compile Include="GenericMongoDataRepository.CanRemove.cs" />
+    <Compile Include="GenericMongoDataRepository.CanUpdate.cs" />
+    <Compile Include="GenericMongoDataRepository.CanAdd.cs" />
+    <Compile Include="GenericMongoDataRepository.Remove.cs" />
+    <Compile Include="GenericMongoDataRepository.Update.cs" />
+    <Compile Include="GenericMongoDataRepository.Add.cs" />
     <Compile Include="GenericMongoDataRepository.cs" />
     <Compile Include="IGenericMongoDataRepository.cs" />
+    <Compile Include="GenericMongoOrder.cs" />
+    <Compile Include="IGenericMongoOrder.cs" />
     <Compile Include="IGenericMongoEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
