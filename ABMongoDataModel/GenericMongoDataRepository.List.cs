@@ -128,14 +128,14 @@ namespace AB.MongoData.Model
                     }
 
                     //limits
-                    if (skip != null && take != null)
+                    if (skip == null && take == null)
+                        ret = dbQueryOrderd.ToList<T>();
+                    else if (skip != null && take != null)
                         ret = dbQueryOrderd.Skip((int)skip).Take((int)take).ToList<T>();
                     else if (skip != null && take == null)
                         ret = dbQueryOrderd.Skip((int)skip).ToList<T>();
                     else if (skip == null && take != null)
                         ret = dbQueryOrderd.Take((int)take).ToList<T>();
-                    else if (skip == null && take == null)
-                        ret = dbQueryOrderd.ToList<T>();
                 }
                 else
                 {
