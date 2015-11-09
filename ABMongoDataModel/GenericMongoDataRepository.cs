@@ -73,7 +73,7 @@ namespace AB.MongoData.Model
             CollectionBson = database.GetCollection<BsonDocument>(CollectionName);
             BaseModel = baseModel as M;
 
-            LoadAllDocumentsOnSchemaError = true;
+            LoadAllDocumentsOnSchemaError = false;
         }
         /// <summary>
         /// Build the exception string
