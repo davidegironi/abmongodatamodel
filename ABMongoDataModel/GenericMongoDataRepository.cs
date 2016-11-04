@@ -36,9 +36,14 @@ namespace AB.MongoData.Model
         protected internal M BaseModel { get; private set; }
 
         /// <summary>
-        /// Get or set collection name
+        /// Load all documents on schema error
         /// </summary>
         public bool LoadAllDocumentsOnSchemaError { get; set; }
+
+        /// <summary>
+        /// Emit an exception if a schema error exists
+        /// </summary>
+        public bool EmitExceptionIfSchemaError { get; set; }
 
         /// <summary>
         /// Exception String Builder max depth
@@ -74,6 +79,7 @@ namespace AB.MongoData.Model
             BaseModel = baseModel as M;
 
             LoadAllDocumentsOnSchemaError = false;
+            EmitExceptionIfSchemaError = false;
         }
         /// <summary>
         /// Build the exception string

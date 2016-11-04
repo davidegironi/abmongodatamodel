@@ -50,7 +50,9 @@ namespace AB.MongoData.Model
                 }
                 else
                 {
-                    throw;
+                    if (EmitExceptionIfSchemaError)
+                        throw;
+                    return new List<T>();
                 }
             }
         }
@@ -161,7 +163,8 @@ namespace AB.MongoData.Model
                 }
                 else
                 {
-                    throw;
+                    if (EmitExceptionIfSchemaError)
+                        throw;
                 }
             }
             return ret;

@@ -237,6 +237,8 @@ namespace AB.MongoDataModelSample.Model.Test
             wrongblog.Add("additionalfield", "xxx");
             samplemodel.Blogs.Collection.Save(wrongblog);
 
+            samplemodel.Blogs.LoadAllDocumentsOnSchemaError = true;
+
             Assert.That(samplemodel.Blogs.Count(), Is.EqualTo(2)); //count documents even if they can not be converted
 
             Assert.That(samplemodel.Blogs.List().Count(), Is.EqualTo(1)); //count only documents that can be converted
