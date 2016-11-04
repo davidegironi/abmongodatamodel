@@ -106,26 +106,10 @@ namespace AB.MongoData.Model
 
                 if (orderby != null)
                 {
-                    //build the ordered query
-                    IOrderedQueryable<T> dbQueryOrderd = null;
-                    foreach (GenericMongoOrder<T> order in GenericMongoOrder<T>.ToArray((GenericMongoOrder<T>)orderby))
-                    {
-                        if (dbQueryOrderd == null)
-                        {
-                            if (order.Direction == GenericMongoOrder<T>.Sort.Ascending)
-                                dbQueryOrderd = dbQuery.OrderBy(order.Selector);
-                            else
-                                dbQueryOrderd = dbQuery.OrderByDescending(order.Selector);
-                        }
-                        else
-                        {
-                            if (order.Direction == GenericMongoOrder<T>.Sort.Ascending)
-                                dbQueryOrderd = dbQueryOrderd.ThenBy(order.Selector);
-                            else
-                                dbQueryOrderd = dbQueryOrderd.ThenByDescending(order.Selector);
-                        }
-                    }
-                    ret = dbQueryOrderd.Take(1).FirstOrDefault();
+                    //apply order
+                    IOrderedQueryable<T> dbQueryOrdered = orderby.ApplyOrders(dbQuery);
+
+                    ret = dbQueryOrdered.Take(1).FirstOrDefault();
                 }
                 else
                 {

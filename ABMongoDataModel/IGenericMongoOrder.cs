@@ -6,6 +6,7 @@
 #endregion
 
 using System;
+using System.Linq;
 using System.Linq.Expressions;
 
 namespace AB.MongoData.Model
@@ -13,7 +14,14 @@ namespace AB.MongoData.Model
     public interface IGenericMongoOrder<T>
         where T : IGenericMongoEntity
     {
-        IGenericMongoOrder<T> ThenBy(Expression<Func<T, object>> selector);
-        IGenericMongoOrder<T> ThenByDescending(Expression<Func<T, object>> selector);
+        bool SortAscending { get; set; }
+        IGenericMongoOrder<T> GetParent();
+        IGenericMongoOrder<T> ThenBy<TKey>(Expression<Func<T, TKey>> selector);
+        IGenericMongoOrder<T> ThenByDescending<TKey>(Expression<Func<T, TKey>> selector);
+        IOrderedQueryable<T> ApplyOrders(IQueryable<T> query);
+        IOrderedQueryable<T> ApplyOrderByAscending(IQueryable<T> query);
+        IOrderedQueryable<T> ApplyOrderByDescending(IQueryable<T> query);
+        IOrderedQueryable<T> ApplyThenByAscending(IOrderedQueryable<T> queryOrdered);
+        IOrderedQueryable<T> ApplyThenByDescending(IOrderedQueryable<T> queryOrdered);
     }
 }

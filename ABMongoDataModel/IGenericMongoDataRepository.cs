@@ -40,8 +40,8 @@ namespace AB.MongoData.Model
         bool CanUpdate(T item);
         bool CanRemove(ref string[] errors, T item);
         bool CanRemove(T items);
-        IGenericMongoOrder<T> OrderBy(Expression<Func<T, object>> selector);
-        IGenericMongoOrder<T> OrderByDescending(Expression<Func<T, object>> selector);
+        IGenericMongoOrder<T> OrderBy<TKey>(Expression<Func<T, TKey>> selector);
+        IGenericMongoOrder<T> OrderByDescending<TKey>(Expression<Func<T, TKey>> selector);
         T Find(string _id);
         T Find(string _id, ref string exceptionTrace);
         T FindOne(IMongoQuery query);

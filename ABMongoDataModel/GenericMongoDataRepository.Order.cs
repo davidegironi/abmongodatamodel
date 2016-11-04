@@ -18,18 +18,18 @@ namespace AB.MongoData.Model
         /// OrderBy in ascending direction using a selector
         /// </summary>
         /// <returns></returns>
-        public IGenericMongoOrder<T> OrderBy(Expression<Func<T, object>> selector)
+        public IGenericMongoOrder<T> OrderBy<TKey>(Expression<Func<T, TKey>> selector)
         {
-            return new GenericMongoOrder<T>(this, selector, GenericMongoOrder<T>.Sort.Ascending);
+            return new GenericMongoOrder<T, TKey>(this, selector, true);
         }
 
         /// <summary>
         /// OrderBy in descending direction using a selector
         /// </summary>
         /// <returns></returns>
-        public IGenericMongoOrder<T> OrderByDescending(Expression<Func<T, object>> selector)
+        public IGenericMongoOrder<T> OrderByDescending<TKey>(Expression<Func<T, TKey>> selector)
         {
-            return new GenericMongoOrder<T>(this, selector, GenericMongoOrder<T>.Sort.Descending);
+            return new GenericMongoOrder<T, TKey>(this, selector, false);
         }
     }
 }
