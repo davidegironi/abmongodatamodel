@@ -6,7 +6,7 @@ $solutionName = "ABMongoData"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "3"
+$versionRevision = "4"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -44,9 +44,6 @@ $builds = @(
 			},
 			@{
 				Name = "ABMongoDataModelSampleModel.Test";
-			},
-			@{
-				Name = "ABMongoDataModelSampleModel.TestConsole";
 			}
 		);
 		#files to include in the release binary package
