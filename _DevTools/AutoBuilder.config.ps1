@@ -4,12 +4,11 @@ $solutionName = "ABMongoData"
 
 #set version
 $versionMajor = "1"
-$versionMinor = "1"
+$versionMinor = "2"
 $versionBuild = GetVersionBuild
-$versionRevision = "7"
+$versionRevision = "0"
 #build version number
-$assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
-$fileVersion = $assemblyVersion
+$version = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 
 #base folder for of the solution
 $baseDir  = Resolve-Path .\..\
@@ -22,7 +21,7 @@ $buildDebugAndRelease = $false
 $treatWarningsAsErrors = $true
 $releaseDebugFiles = $false
 
-#remove 
+#remove elder release builds for the actual version
 $removeElderReleaseWithSameVersion = $true
 
 #folders and files to exclude from the packaged release Source
