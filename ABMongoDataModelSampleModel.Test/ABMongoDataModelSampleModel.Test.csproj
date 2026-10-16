@@ -29,7 +29,7 @@
     <ProjectReference Include="..\ABMongoDataModel\ABMongoDataModel.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="mongocsharpdriver" Version="1.11.0" />
+    <PackageReference Include="mongocsharpdriver" Version="2.30.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.3.1">
       <PrivateAssets>all</PrivateAssets>

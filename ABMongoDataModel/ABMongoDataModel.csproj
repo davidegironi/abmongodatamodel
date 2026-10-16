@@ -42,7 +42,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="mongocsharpdriver" Version="1.11.0" />
+    <PackageReference Include="mongocsharpdriver" Version="2.30.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Data.DataSetExtensions" />
