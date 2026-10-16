@@ -138,7 +138,7 @@ namespace AB.MongoDataModelSample.Model.Test
 
             //add post
             _post = new Posts();
-            Assert.IsFalse(samplemodel.Posts.CanAdd(_post));
+            Assert.That(samplemodel.Posts.CanAdd(_post), Is.EqualTo(false));
 
             _post.blogs_id = samplemodel.Blogs.FindOne(a => a.title == "Blog1")._idToString;
             _post.title = "Post1";
@@ -147,10 +147,10 @@ namespace AB.MongoDataModelSample.Model.Test
             _post.email = "username@email.com";
 
             _post.title = "Post1<";
-            Assert.IsFalse(samplemodel.Posts.CanAdd(_post));
+            Assert.That(samplemodel.Posts.CanAdd(_post), Is.EqualTo(false));
 
             _post.title = "Post1";
-            Assert.IsTrue(samplemodel.Posts.CanAdd(_post));
+            Assert.That(samplemodel.Posts.CanAdd(_post), Is.EqualTo(true));
             samplemodel.Posts.Add(_post);
 
             Assert.That(samplemodel.Posts.Count(), Is.EqualTo(1));
@@ -201,27 +201,27 @@ namespace AB.MongoDataModelSample.Model.Test
                 title = "Blog1",
                 description = "test description"
             };
-            Assert.IsFalse(samplemodel.Blogs.Add(ref errors, ref exceptionTrace, _blog));
+            Assert.That(samplemodel.Blogs.Add(ref errors, ref exceptionTrace, _blog), Is.EqualTo(false));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(!String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _blog.title = "Blog2";
-            Assert.IsTrue(samplemodel.Blogs.Add(ref errors, ref exceptionTrace, _blog));
+            Assert.That(samplemodel.Blogs.Add(ref errors, ref exceptionTrace, _blog), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             //edit post1
             _blog = samplemodel.Blogs.FindOne(a => a.title == "Blog1");
             _blog.title = "Blog2";
-            Assert.IsFalse(samplemodel.Blogs.Update(ref errors, ref exceptionTrace, _blog));
+            Assert.That(samplemodel.Blogs.Update(ref errors, ref exceptionTrace, _blog), Is.EqualTo(false));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(!String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _blog = samplemodel.Blogs.FindOne(a => a.title == "Blog1");
             _blog.title = "Blog3";
-            Assert.IsTrue(samplemodel.Blogs.Update(ref errors, ref exceptionTrace, _blog));
+            Assert.That(samplemodel.Blogs.Update(ref errors, ref exceptionTrace, _blog), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
         }
 
         [Test]
