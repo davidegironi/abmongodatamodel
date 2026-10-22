@@ -20,7 +20,7 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        public bool Any(IMongoQuery query)
+        public bool Any(FilterDefinition<T> query)
         {
             return (Count(query) > 0 ? true : false);
         }
@@ -31,7 +31,7 @@ namespace AB.MongoData.Model
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
-        public bool Any(IMongoQuery query, ref string exceptionTrace)
+        public bool Any(FilterDefinition<T> query, ref string exceptionTrace)
         {
             return (Count(query, ref exceptionTrace) > 0 ? true : false);
         }

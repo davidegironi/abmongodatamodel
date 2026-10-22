@@ -22,7 +22,7 @@ namespace AB.MongoData.Model
         {
             //add item
             item._id = ObjectId.GenerateNewId();
-            Collection.Insert<T>(item);
+            Collection.InsertOne(item);
         }
 
         /// <summary>

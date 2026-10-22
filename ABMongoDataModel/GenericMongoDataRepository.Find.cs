@@ -7,6 +7,7 @@
 
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
+using MongoDB.Driver;
 using System;
 
 namespace AB.MongoData.Model
@@ -25,11 +26,11 @@ namespace AB.MongoData.Model
         {
             try
             {
-                return Collection.FindOneByIdAs<T>(new ObjectId(_id));
+                return Collection.Find(Builders<T>.Filter.Eq(o => o._id, new ObjectId(_id))).FirstOrDefault();
             }
             catch
             {
-                BsonDocument doc = CollectionBson.FindOneById(new ObjectId(_id));
+                BsonDocument doc = CollectionBson.Find(Builders<BsonDocument>.Filter.Eq("_id", new ObjectId(_id))).FirstOrDefault();
                 try
                 {
                     return BsonSerializer.Deserialize<T>(doc);

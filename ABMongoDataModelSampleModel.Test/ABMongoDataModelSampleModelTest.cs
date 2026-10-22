@@ -1,6 +1,6 @@
 ﻿using AB.MongoDataModelSample.Model.Entity;
 using MongoDB.Bson;
-using MongoDB.Driver.Builders;
+using MongoDB.Driver;
 using NUnit.Framework;
 using System;
 using System.Configuration;
@@ -15,19 +15,32 @@ namespace AB.MongoDataModelSample.Model.Test
 
         public ABMongoDataModelSampleModelTest()
         {
-            samplemodel = new ABMongoDataModelSampleModel(ConfigurationManager.AppSettings["abmongodatamodeltestConnectionString"]);
+            samplemodel = new ABMongoDataModelSampleModel(GetMongoConnectionString());
+        }
+
+        private static string GetMongoConnectionString()
+        {
+            string configurationPath = typeof(ABMongoDataModelSampleModelTest).Assembly.Location + ".config";
+            var fileMap = new ExeConfigurationFileMap { ExeConfigFilename = configurationPath };
+            var configuration = ConfigurationManager.OpenMappedExeConfiguration(fileMap, ConfigurationUserLevel.None);
+            var setting = configuration.AppSettings.Settings["abmongodatamodeltestConnectionString"];
+
+            if (setting == null || String.IsNullOrWhiteSpace(setting.Value))
+                throw new InvalidOperationException("The MongoDB test connection string is missing from " + configurationPath);
+
+            return setting.Value;
         }
 
         public void ClearData()
         {
             Blogs _blog = null;
 
-            samplemodel.Blogs.Collection.Drop();
-            samplemodel.Posts.Collection.Drop();
+            samplemodel.Database.DropCollection(samplemodel.Blogs.Collection.CollectionNamespace.CollectionName);
+            samplemodel.Database.DropCollection(samplemodel.Posts.Collection.CollectionNamespace.CollectionName);
 
-            IndexKeysBuilder indexKeysBuilder = IndexKeys.Ascending("title");
-            IndexOptionsBuilder indexOptionsBuilder = IndexOptions.SetUnique(true).SetDropDups(true);
-            samplemodel.Blogs.Collection.CreateIndex(indexKeysBuilder, indexOptionsBuilder);
+            var indexKeys = Builders<Blogs>.IndexKeys.Ascending(blog => blog.title);
+            var indexOptions = new CreateIndexOptions { Unique = true };
+            samplemodel.Blogs.Collection.Indexes.CreateOne(new CreateIndexModel<Blogs>(indexKeys, indexOptions));
 
             _blog = new Blogs()
             {
@@ -235,7 +248,7 @@ namespace AB.MongoDataModelSample.Model.Test
             wrongblog.Add("title", "Blog2w");
             wrongblog.Add("description", "description");
             wrongblog.Add("additionalfield", "xxx");
-            samplemodel.Blogs.Collection.Save(wrongblog);
+            samplemodel.Blogs.CollectionBson.InsertOne(wrongblog);
 
             samplemodel.Blogs.LoadAllDocumentsOnSchemaError = true;
 
@@ -249,8 +262,8 @@ namespace AB.MongoDataModelSample.Model.Test
             Assert.That(samplemodel.Blogs.Find(samplemodel.Blogs.FindOne(r => r.title == "Blog1")._idToString), Is.Not.EqualTo(null));
             Assert.That(samplemodel.Blogs.Find(wrongblog.GetElement("_id").Value.ToString()), Is.EqualTo(null));
 
-            Assert.That(samplemodel.Blogs.List(Query<Blogs>.EQ(o => o._id, samplemodel.Blogs.FindOne(r => r.title == "Blog1")._id)).Count, Is.EqualTo(1));
-            Assert.That(samplemodel.Blogs.List(Query<Blogs>.EQ(o => o._id, wrongblog.GetElement("_id").Value)).Count, Is.EqualTo(0));
+            Assert.That(samplemodel.Blogs.List(Builders<Blogs>.Filter.Eq(o => o._id, samplemodel.Blogs.FindOne(r => r.title == "Blog1")._id)).Count, Is.EqualTo(1));
+            Assert.That(samplemodel.Blogs.List(Builders<Blogs>.Filter.Eq(o => o._id, wrongblog.GetElement("_id").Value.AsObjectId)).Count, Is.EqualTo(0));
         }
     }
 }

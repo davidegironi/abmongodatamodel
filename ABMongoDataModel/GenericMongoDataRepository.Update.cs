@@ -6,7 +6,6 @@
 #endregion
 
 using MongoDB.Driver;
-using MongoDB.Driver.Builders;
 using System;
 
 namespace AB.MongoData.Model
@@ -22,9 +21,8 @@ namespace AB.MongoData.Model
         public virtual void Update(T item)
         {
             //update item
-            IMongoQuery query = Query<T>.EQ(o => o._id, item._id);
-            IMongoUpdate update = Update<T>.Replace(item);
-            Collection.Update(query, update);
+            FilterDefinition<T> filter = Builders<T>.Filter.Eq(o => o._id, item._id);
+            Collection.ReplaceOne(filter, item);
         }
 
         /// <summary>

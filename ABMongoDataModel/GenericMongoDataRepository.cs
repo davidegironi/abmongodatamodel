@@ -6,6 +6,7 @@
 #endregion
 
 using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 using System;
 
@@ -18,12 +19,12 @@ namespace AB.MongoData.Model
         /// <summary>
         /// Get or set collection
         /// </summary>
-        public MongoCollection<T> Collection { get; private set; }
+        public IMongoCollection<T> Collection { get; private set; }
 
         /// <summary>
         /// Get or set collection generalized
         /// </summary>
-        public MongoCollection<BsonDocument> CollectionBson { get; private set; }
+        public IMongoCollection<BsonDocument> CollectionBson { get; private set; }
 
         /// <summary>
         /// Get or set collection name
@@ -70,7 +71,7 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="database"></param>
         /// <param name="baseModel"></param>
-        public void Initialize(MongoDatabase database, object baseModel)
+        public void Initialize(IMongoDatabase database, object baseModel)
         {
             if (String.IsNullOrEmpty(CollectionName))
                 CollectionName = typeof(T).Name;
@@ -81,6 +82,15 @@ namespace AB.MongoData.Model
             LoadAllDocumentsOnSchemaError = false;
             EmitExceptionIfSchemaError = false;
         }
+
+        /// <summary>
+        /// Render an entity filter for use with a BSON document collection
+        /// </summary>
+        protected BsonDocument RenderFilter(FilterDefinition<T> filter)
+        {
+            return filter.Render(new RenderArgs<T>(BsonSerializer.SerializerRegistry.GetSerializer<T>(), BsonSerializer.SerializerRegistry));
+        }
+
         /// <summary>
         /// Build the exception string
         /// </summary>

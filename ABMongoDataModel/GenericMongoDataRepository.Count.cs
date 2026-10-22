@@ -22,9 +22,9 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        public long Count(IMongoQuery query)
+        public long Count(FilterDefinition<T> query)
         {
-            return Collection.Count(query);
+            return Collection.CountDocuments(query);
         }
 
         /// <summary>
@@ -33,7 +33,7 @@ namespace AB.MongoData.Model
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
-        public long Count(IMongoQuery query, ref string exceptionTrace)
+        public long Count(FilterDefinition<T> query, ref string exceptionTrace)
         {
             long ret = 0;
 
@@ -64,7 +64,7 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public long Count(Expression<Func<T, bool>> predicate)
         {
-            return Collection.AsQueryable<T>().Where(predicate).Count<T>();
+            return Collection.AsQueryable<T>().Where(predicate).LongCount<T>();
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public long Count()
         {
-            return Collection.AsQueryable<T>().Count<T>();
+            return Collection.AsQueryable<T>().LongCount<T>();
         }
 
         /// <summary>

@@ -16,8 +16,8 @@ namespace AB.MongoData.Model
         where T : IGenericMongoEntity
         where M : class
     {
-        IList<T> List(IMongoQuery query);
-        IList<T> List(IMongoQuery query, ref string exceptionTrace);
+        IList<T> List(FilterDefinition<T> query);
+        IList<T> List(FilterDefinition<T> query, ref string exceptionTrace);
         IList<T> List(Expression<Func<T, bool>> predicate, IGenericMongoOrder<T> orderby, Nullable<int> skip, Nullable<int> take);
         IList<T> List(Expression<Func<T, bool>> predicate, IGenericMongoOrder<T> orderby, Nullable<int> skip, Nullable<int> take, ref string exceptionTrace);
         IList<T> List(Expression<Func<T, bool>> predicate, IGenericMongoOrder<T> orderby);
@@ -44,8 +44,8 @@ namespace AB.MongoData.Model
         IGenericMongoOrder<T> OrderByDescending<TKey>(Expression<Func<T, TKey>> selector);
         T Find(string _id);
         T Find(string _id, ref string exceptionTrace);
-        T FindOne(IMongoQuery query);
-        T FindOne(IMongoQuery query, ref string exceptionTrace);
+        T FindOne(FilterDefinition<T> query);
+        T FindOne(FilterDefinition<T> query, ref string exceptionTrace);
         T FindOne(Expression<Func<T, bool>> predicate, IGenericMongoOrder<T> orderby);
         T FindOne(Expression<Func<T, bool>> predicate, IGenericMongoOrder<T> orderby, ref string exceptionTrace);
         T FindOne(IGenericMongoOrder<T> orderby);
@@ -54,14 +54,14 @@ namespace AB.MongoData.Model
         T FindOne(Expression<Func<T, bool>> predicate, ref string exceptionTrace);
         T FindOne();
         T FindOne(ref string exceptionTrace);
-        long Count(IMongoQuery query);
-        long Count(IMongoQuery query, ref string exceptionTrace);
+        long Count(FilterDefinition<T> query);
+        long Count(FilterDefinition<T> query, ref string exceptionTrace);
         long Count(Expression<Func<T, bool>> predicate);
         long Count(Expression<Func<T, bool>> predicate, ref string exceptionTrace);
         long Count();
         long Count(ref string exceptionTrace);
-        bool Any(IMongoQuery query);
-        bool Any(IMongoQuery query, ref string exceptionTrace);
+        bool Any(FilterDefinition<T> query);
+        bool Any(FilterDefinition<T> query, ref string exceptionTrace);
         bool Any(Expression<Func<T, bool>> predicate);
         bool Any(Expression<Func<T, bool>> predicate, ref string exceptionTrace);
         bool Any();

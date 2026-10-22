@@ -6,7 +6,7 @@
 #endregion
 
 using MongoDB.Bson;
-using MongoDB.Driver.Builders;
+using MongoDB.Driver;
 using System;
 
 namespace AB.MongoData.Model
@@ -22,7 +22,7 @@ namespace AB.MongoData.Model
         public virtual void Remove(T item)
         {
             //remove items
-            Collection.Remove(Query<T>.EQ<ObjectId>(p => p._id, item._id));
+            Collection.DeleteOne(Builders<T>.Filter.Eq(p => p._id, item._id));
         }
 
         /// <summary>

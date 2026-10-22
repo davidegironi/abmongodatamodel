@@ -25,11 +25,11 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        public T FindOne(IMongoQuery query)
+        public T FindOne(FilterDefinition<T> query)
         {
             try
             {
-                return Collection.FindOneAs<T>(query);
+                return Collection.Find(query).FirstOrDefault();
             }
             catch
             {
@@ -37,7 +37,7 @@ namespace AB.MongoData.Model
                 {
                     //load all documents as BsonDocument, then deserialize it if possible
                     List<T> list = new List<T>();
-                    List<BsonDocument> docs = CollectionBson.Find(query).ToList();
+                    List<BsonDocument> docs = CollectionBson.Find(RenderFilter(query)).ToList();
                     foreach (BsonDocument doc in docs)
                     {
                         try
@@ -63,7 +63,7 @@ namespace AB.MongoData.Model
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
-        public T FindOne(IMongoQuery query, ref string exceptionTrace)
+        public T FindOne(FilterDefinition<T> query, ref string exceptionTrace)
         {
             T ret = default(T);
 
@@ -122,7 +122,7 @@ namespace AB.MongoData.Model
                 {
                     //load all documents as BsonDocument, then deserialize it if possible
                     List<T> list = new List<T>();
-                    List<BsonDocument> docs = CollectionBson.FindAll().ToList();
+                    List<BsonDocument> docs = CollectionBson.Find(FilterDefinition<BsonDocument>.Empty).ToList();
                     foreach (BsonDocument doc in docs)
                     {
                         try
@@ -259,7 +259,7 @@ namespace AB.MongoData.Model
         /// <returns></returns>
         public T FindOne()
         {
-            return Collection.FindOneAs<T>();
+            return Collection.Find(FilterDefinition<T>.Empty).FirstOrDefault();
         }
 
         /// <summary>

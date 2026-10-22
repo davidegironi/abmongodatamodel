@@ -25,7 +25,7 @@ namespace AB.MongoData.Model
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        public IList<T> List(IMongoQuery query)
+        public IList<T> List(FilterDefinition<T> query)
         {
             try
             {
@@ -37,7 +37,7 @@ namespace AB.MongoData.Model
                 {
                     //load all documents as BsonDocument, then deserialize it if possible
                     List<T> ret = new List<T>();
-                    List<BsonDocument> docs = CollectionBson.Find(query).ToList();
+                    List<BsonDocument> docs = CollectionBson.Find(RenderFilter(query)).ToList();
                     foreach (BsonDocument doc in docs)
                     {
                         try
@@ -63,7 +63,7 @@ namespace AB.MongoData.Model
         /// <param name="query"></param>
         /// <param name="exceptionTrace"></param>
         /// <returns></returns>
-        public IList<T> List(IMongoQuery query, ref string exceptionTrace)
+        public IList<T> List(FilterDefinition<T> query, ref string exceptionTrace)
         {
             List<T> ret = new List<T>();
 
@@ -141,7 +141,7 @@ namespace AB.MongoData.Model
                 {
                     //load all documents as BsonDocument, then deserialize it if possible
                     ret = new List<T>();
-                    List<BsonDocument> docs = CollectionBson.FindAll().ToList();
+                    List<BsonDocument> docs = CollectionBson.Find(FilterDefinition<BsonDocument>.Empty).ToList();
                     foreach (BsonDocument doc in docs)
                     {
                         try

@@ -16,7 +16,7 @@ namespace AB.MongoData.Model
         /// <summary>
         /// Get or Set database
         /// </summary>
-        public MongoDatabase Database { get; private set; }
+        public IMongoDatabase Database { get; private set; }
 
         /// <summary>
         /// Reference to the model
@@ -31,24 +31,41 @@ namespace AB.MongoData.Model
         public void Initialize(string mongoConnectionString)
         {
             // initialize Properties
-            MongoServer mongoServer = (new MongoClient(mongoConnectionString)).GetServer();
             string databaseName = MongoUrl.Create(mongoConnectionString).DatabaseName;
-            Database = mongoServer.GetDatabase(databaseName);
+            Database = (new MongoClient(mongoConnectionString)).GetDatabase(databaseName);
             _baseModel = this;
 
             // instantiate Repositories
             foreach (PropertyInfo prop in this.GetType().GetProperties())
             {
-                if (prop.PropertyType.BaseType.Name.ToString().StartsWith("GenericMongoDataRepository"))
+                if (IsRepositoryType(prop.PropertyType))
                 {
                     var instance = Activator.CreateInstance(prop.PropertyType);
                     prop.SetValue(this, instance, null);
 
                     object[] initializeParameters = new object[] { Database, _baseModel };
-                    MethodInfo initialize = prop.PropertyType.GetMethod("Initialize", new Type[] { typeof(MongoDatabase), typeof(object) });
+                    MethodInfo initialize = prop.PropertyType.GetMethod("Initialize", new Type[] { typeof(IMongoDatabase), typeof(object) });
                     initialize.Invoke(prop.GetValue(this, null), initializeParameters);
                 }
             }
+        }
+
+        /// <summary>
+        /// Check if is a repository type
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        private static bool IsRepositoryType(Type type)
+        {
+            while (type != null)
+            {
+                if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(GenericMongoDataRepository<,>))
+                    return true;
+
+                type = type.BaseType;
+            }
+
+            return false;
         }
     }
 }
