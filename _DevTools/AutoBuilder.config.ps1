@@ -1,6 +1,6 @@
 
 #solution name to build
-$solutionName = "ABMongoData"
+$solutionName = "ABMongoDataModel"
 
 #set version
 $versionMajor = "1"
@@ -33,7 +33,7 @@ $releaseSrcExcludeFiles = @('".git*"');
 $builds = @(
 	@{
 		#solutions filename (.sln)
-		Name = "ABMongoData";
+		Name = "ABMongoDataModel";
 		#msbuild optionals constants
 		Constants = "";
 		#projects to exclude from the release binary package
