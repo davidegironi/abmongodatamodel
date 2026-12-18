@@ -1,7 +1,7 @@
 About
 ===
 
-**ABMondoDataModel** is a **generic data access layer** built for *.NET* that works over **MongoDb**.
+**ABMongoDataModel** provides a generic .NET data access and repository layer for MongoDB.
 
 ## Download
 
