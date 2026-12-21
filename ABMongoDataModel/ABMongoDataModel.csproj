@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.MongoData.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32418.0</Version>
-    <AssemblyVersion>1.2.32418.0</AssemblyVersion>
-    <FileVersion>1.2.32418.0</FileVersion>
-    <PackageVersion>1.2.32418.0</PackageVersion>
+    <Version>1.2.32420.0</Version>
+    <AssemblyVersion>1.2.32420.0</AssemblyVersion>
+    <FileVersion>1.2.32420.0</FileVersion>
+    <PackageVersion>1.2.32420.0</PackageVersion>
     <AssemblyTitle>ABMongoDataModal</AssemblyTitle>
     <Title>Mongo Data Modal</Title>
     <Product>Mongo Data Modal</Product>

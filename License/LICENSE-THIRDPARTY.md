@@ -67,7 +67,7 @@ Projects scanned: 3. Package/version entries: 80.
 | System.Net.Http | 4.3.4 | Transitive | net472 | ABMongoDataModel.csproj, ABMongoDataModelSampleModel.csproj, ABMongoDataModelSampleModel.Test.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Numerics.Vectors | 4.5.0 | Transitive | net472 | ABMongoDataModel.csproj, ABMongoDataModelSampleModel.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Numerics.Vectors | 4.6.1 | Transitive | net472 | ABMongoDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
-| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABMongoDataModelSampleModel.Test.csproj | Not found in local NuGet metadata | Manual review required |
+| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABMongoDataModelSampleModel.Test.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Reflection.Metadata | 8.0.0 | Transitive | net472 | ABMongoDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | System.Runtime.CompilerServices.Unsafe | 5.0.0 | Transitive | net472, net8.0, netcoreapp3.1 | ABMongoDataModel.csproj, ABMongoDataModelSampleModel.csproj, ABMongoDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
 | System.Runtime.CompilerServices.Unsafe | 6.1.2 | Transitive | net472 | ABMongoDataModelSampleModel.Test.csproj | MIT | NuGet expression; verify package terms |
