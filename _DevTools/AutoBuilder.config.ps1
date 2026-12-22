@@ -6,7 +6,7 @@ $solutionName = "ABMongoDataModel"
 $versionMajor = "1"
 $versionMinor = "2"
 $versionBuild = GetVersionBuild
-$versionRevision = "0"
+$versionRevision = "1"
 #build version number
 $version = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 
